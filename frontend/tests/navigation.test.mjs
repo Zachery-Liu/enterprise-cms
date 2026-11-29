@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { backendRoute, publicRoute, publicEntry } from '../src/navigation.ts';
 test('login destinations are fixed internal routes', () => {
-  for (const route of ['articles', 'categories', 'review']) assert.equal(backendRoute(route), route);
+  for (const route of ['articles', 'categories', 'review', 'users', 'roles', 'logs']) assert.equal(backendRoute(route), route);
   for (const route of [null, '', 'https://example.com', '//example.com', 'articles?next=x', '../review', 'login']) assert.equal(backendRoute(route), null);
 });
 test('public details require a positive safe numeric ID', () => {

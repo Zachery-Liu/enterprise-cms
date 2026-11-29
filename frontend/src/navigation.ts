@@ -1,7 +1,8 @@
 /** Shared route contract. Only fixed internal backend destinations may be restored after login. */
-export type BackendRoute = 'articles' | 'categories' | 'review';
+const backendRoutes = ['articles', 'categories', 'review', 'users', 'roles', 'logs'] as const;
+export type BackendRoute = typeof backendRoutes[number];
 export function backendRoute(value: string | null | undefined): BackendRoute | null {
-  return value === 'articles' || value === 'categories' || value === 'review' ? value : null;
+  return backendRoutes.find(route => route === value) ?? null;
 }
 export function publicRoute(value: string): string | null {
   if (value === 'public') return value;

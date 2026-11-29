@@ -54,6 +54,18 @@ body{margin:0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(-
 .admin-panel button.article-title { display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-filter-grid .el-date-editor { max-width: 100%; }
 
+.system-tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.system-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 8px 16px;
+  max-height: min(48vh, 350px);
+  overflow-y: auto;
+}
+.system-checklist .el-checkbox { height: auto; min-height: 32px; margin-right: 0; white-space: normal; }
+.system-checklist code { display: block; color: var(--el-text-color-secondary); overflow-wrap: anywhere; }
+.system-log-details .el-descriptions__content { overflow-wrap: anywhere; }
+
 .login-shell, .session-loading { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .login-shell { padding: 40px 24px; background: radial-gradient(ellipse at 15% 15%, #e9f0ff, transparent 60%), #f7f9fc; gap: 24px; }
 .login-brand { text-decoration: none; font-size: 24px; font-weight: 700; color: #244b91; }
